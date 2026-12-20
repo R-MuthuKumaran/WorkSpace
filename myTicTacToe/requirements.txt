@@ -1,0 +1,3 @@
+# No third-party Python runtime packages are required.
+# Tkinter is provided by the operating system/Python distribution and may require
+# an OS package on Linux or a Tk-enabled Python installation.

@@ -2,9 +2,9 @@
 
 ## 1. Document Purpose
 
-This document specifies the intended behavior, architecture, user experience, data model, algorithms, quality attributes, and acceptance criteria for the Tic-Tac-Toe desktop application contained in this workspace.
+This document specifies the intended behavior, architecture, user experience, data model, algorithms, quality attributes, and acceptance criteria for the new Tic-Tac-Toe desktop application.
 
-The specification is based on the checked-in implementation in `tictactoe.py`. Where the implementation and this specification differ, the difference is identified explicitly as a gap, defect, or future enhancement rather than silently presented as existing behavior.
+At the time this specification is established, the project has no application source or implementation. It is a greenfield specification and is not based on an existing checked-in Tic-Tac-Toe implementation. Any future implementation variance shall be resolved by updating this document or by an explicitly documented, approved change.
 
 ## 2. Product Summary
 
@@ -59,40 +59,94 @@ These items may be candidates for future releases but are not requirements of th
 
 ## 4. Repository and Runtime Context
 
-### 4.1 Repository Files
+### 4.1 Repository Baseline
 
-The repository currently contains:
+At the start of implementation, the repository/project directory contains this specification and no application implementation. Development shall create the project structure, documentation, and tests described in this specification.
 
-- `tictactoe.py`: The application implementation.
-- `README.md`: Repository documentation that does not match the actual application; it currently describes a Pygame Maze Rush project.
-- `requirements.txt`: A note stating that no third-party Python packages are required.
-- `.git/`: Git repository metadata.
+The project shall use distributed, modular organization rather than concentrating application behavior in one source file. A thin root launcher may exist for convenience, but it shall delegate to the application package.
 
-### 4.2 Supported Runtime
+### 4.2 Project and Ignore Structure
 
-- Python 3.
+The Workspace repository currently has no workspace-level `.gitignore`. A workspace-level `.gitignore` shall be created for rules shared across projects (for example OS/editor files). A project-level `.gitignore` shall also be created under `myTicTacToe/` for Python and project-specific generated artifacts. Git parent and nested ignore files shall apply together.
+
+At minimum, `myTicTacToe/.gitignore` shall exclude:
+
+- Python bytecode and cache directories, including `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, and type/linter caches.
+- Virtual environments, including `.venv/`, `venv/`, and `env/`.
+- Test coverage output, including `.coverage`, `coverage.xml`, and `htmlcov/`.
+- Packaging/build output, including `build/`, `dist/`, `*.egg-info/`, and `*.egg`.
+- Local environment and log files.
+
+The project shall not ignore source, tests, lockfiles explicitly intended for the project, or IDE configuration unless that configuration is demonstrably machine-specific.
+
+### 4.3 Target Project Structure
+
+The project shall use a structure comparable to:
+
+```text
+myTicTacToe/
+├── .gitignore
+├── README.md
+├── requirements.txt
+├── pyproject.toml
+├── Spec.md
+├── tictactoe.py
+├── tic_tac_toe/
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── app.py
+│   ├── ai.py
+│   ├── game.py
+│   └── models.py
+└── tests/
+    ├── test_game.py
+    ├── test_ai.py
+    └── test_app.py
+```
+
+This is an organizational target, not a prohibition on additional tightly related modules. Application behavior shall not be concentrated in `tictactoe.py`; that file shall be a compatibility/convenience launcher only.
+
+Suggested responsibilities:
+
+- `tic_tac_toe/game.py`: rules, win/draw evaluation, board validation, and move application.
+- `tic_tac_toe/models.py`: typed state/data structures and enums/constants.
+- `tic_tac_toe/ai.py`: minimax and alpha-beta search.
+- `tic_tac_toe/app.py`: Tkinter construction and application/UI event coordination.
+- `tic_tac_toe/__main__.py`: package entry point.
+- `tictactoe.py`: thin root launcher and, optionally, compatibility entry point.
+- `tests/`: logic and UI/controller tests.
+
+### 4.4 Supported Runtime
+
+- Python 3.10 or newer.
 - Tkinter.
 - A graphical desktop environment capable of opening Tk windows.
 - A Python installation whose Tkinter package is available.
 
-There are no declared third-party package dependencies.
+There are no declared third-party runtime package dependencies.
 
-### 4.3 Launch
+### 4.5 Launch
 
-The application is launched as:
+The preferred application launch shall be:
+
+```bash
+python -m tic_tac_toe
+```
+
+The thin root launcher may also be supported:
 
 ```bash
 python tictactoe.py
 ```
 
-The source-level entry point must be guarded by:
+Every executable source entry point must be guarded as appropriate:
 
 ```python
 if __name__ == "__main__":
     ...
 ```
 
-Importing `tictactoe.py` must not create an application window or enter the Tk event loop.
+Importing `tictactoe.py` or application modules must not create an application window or enter the Tk event loop.
 
 ## 5. Functional Requirements
 
@@ -694,62 +748,30 @@ Given a completed game,
 
 ## 17. Known Gaps and Defects
 
-### 17.1 README Mismatch
+This project is new and has no implementation. The previous document's references to a checked-in implementation and known README mismatch are baseline assumptions for a different repository state and shall not be represented as facts about this project.
 
-The checked-in README describes Maze Rush, Pygame, keyboard maze controls, enemies, lives, and high scores. The checked-in application is Tic-Tac-Toe with Tkinter.
+The initial implementation work shall create rather than repair source and documentation. Known implementation gaps shall be tracked during development against this specification; they shall not be invented before code exists.
 
-The README is not a valid source of setup or usage instructions for this workspace.
+## 18. Engineering Requirements and Optional Scope
 
-### 17.2 Requirements File
+The following are baseline engineering requirements, except where explicitly identified as optional:
 
-`requirements.txt` contains only:
-
-```text
-# No third-party Python packages required.
-```
-
-This is compatible with the implementation, but any packaging or environment instructions should explicitly state that Tkinter itself must be available.
-
-### 17.3 Turn Status in Computer Mode
-
-After the human and computer moves, the status remains whatever `check()` set or retains unless reset initially sets `X goes first`. The current code does not continuously label the human turn after every computer move. This is a UI consistency gap.
-
-### 17.4 Status After 2 PLAYER Reset
-
-Reset always sets `X goes first`, including in 2 PLAYERS mode, which is appropriate.
-
-### 17.5 Mode Change Callback
-
-The OptionMenu callback calls reset for mode changes. Resetting is correct, but a mode change may result in a status that does not mention the selected mode.
-
-### 17.6 Computer Move Reentrancy
-
-The computer move is calculated synchronously in the human button callback. Normal Tkinter event handling should prevent overlapping human events during the short search, but a future slower AI should not block or allow UI reentrancy.
-
-### 17.7 AI Testability
-
-Board mutation and search are tightly coupled. Extracting pure or clearly scoped helpers may improve testability.
-
-### 17.8 Accessibility
-
-No explicit accessible names, focus policies, or screen-reader status mechanisms are specified or implemented.
-
-## 18. Recommended Improvements
-
-The following are recommendations, not claims of current behavior:
-
-- Replace or supplement README.md with instructions for the Tic-Tac-Toe application.
-- Add a test suite for winner detection, AI, reset, and UI state.
-- Extract constants for symbols and status strings.
-- Make AI search board-mutating behavior explicit and robust.
-- Improve computer-mode status to indicate `X's turn` after O responds.
-- Add a consistent status policy across both modes.
-- Disable or ignore board buttons terminally, rather than relying only on `play` guards.
-- Add type hints and dataclass or enum-based state where appropriate.
+- Organize the implementation into focused modules under `tic_tac_toe/`; do not place the complete application in `tictactoe.py`.
+- Add tests for winner/draw detection, AI behavior, reset, mode changes, and UI/controller state.
+- Centralize symbols, statuses, winning lines, and configuration constants.
+- Make AI board mutation explicit and robust, and restore every temporary placement.
+- Use a consistent status policy across modes; in VS COMPUTER mode, non-terminal play should identify X's turn after O responds.
+- Disable or ignore board buttons terminally, rather than relying only on move guards.
+- Use Python type hints and focused dataclasses/enums or equivalent typed state where they improve clarity.
 - Add keyboard and accessibility labels.
-- Make the window layout responsive to OS font scaling.
-- Add an optional difficulty setting only if requested.
-- Add undo only if rules and AI behavior are defined.
+- Make the fixed window layout readable under normal OS font scaling.
+- Keep runtime dependencies minimal: Tkinter and the Python standard library.
+
+Optional/future items are not baseline requirements:
+
+- An optional difficulty setting only if requested and specified.
+- Undo only if rules and AI behavior are defined.
+- Responsive layout beyond the fixed-size desktop target unless accepted as a separate requirement.
 
 ## 19. Non-Functional Requirements
 
@@ -769,10 +791,22 @@ The following are recommendations, not claims of current behavior:
 
 ### 19.3 Maintainability
 
-- Winning lines should be centralized.
-- Board and AI logic should be separable from Tkinter UI code where practical.
-- Constants should avoid duplicate unrelated values.
-- Public behavior should be covered by tests.
+- Winning lines shall be centralized.
+- Board and AI logic shall be separable from Tkinter UI code.
+- Constants shall avoid duplicate unrelated values.
+- Public behavior shall be covered by tests.
+- Modules shall have focused responsibilities and avoid circular imports.
+- `tictactoe.py` shall remain a thin entry/compatibility launcher.
+- Public/internal interfaces shall be type annotated.
+- Names shall be descriptive; short abbreviations shall be avoided unless standard and local.
+- One module shall not be used as a catch-all for unrelated application behavior.
+
+Industry-standard project tooling shall be represented in `pyproject.toml` as applicable:
+
+- Python minimum version shall be declared.
+- Pytest configuration for the test suite may be included.
+- Formatting/lint configuration may be included if the selected tool is documented and applied consistently.
+- Runtime dependencies shall remain empty or limited to actually imported third-party runtime packages; none are expected.
 
 ### 19.4 Portability
 
@@ -800,6 +834,12 @@ The README intended for this repository shall:
 - Describe the project file layout.
 - Not describe Maze Rush or Pygame features unless those projects are separately added.
 
+`pyproject.toml` shall declare project metadata and supported Python version. For a desktop Tkinter application with no third-party runtime packages, a normal source-layout package or a project root package is acceptable provided entry points and launch instructions remain unambiguous.
+
+`requirements.txt` may state that no third-party runtime packages are required. It shall not claim that pip can install Tkinter if the platform packages Tkinter separately. Platform-specific Tkinter installation guidance shall be included in the README.
+
+Development-only dependencies such as pytest, formatting, linting, or type-checking tools shall be declared separately or documented; they shall not be represented as required application runtime dependencies.
+
 ## 21. Acceptance and Release Criteria
 
 A release is acceptable only if:
@@ -821,25 +861,44 @@ A release is acceptable only if:
 
 | Requirement | Implementation Area |
 |---|---|
-| Board and moves | `TicApp.play`, `TicApp.put` |
-| Reset | `TicApp.reset` |
-| Mode selection | `TicApp.build_ui`, `TicApp.mode` |
-| Win/draw | `winner`, `TicApp.check` |
-| Computer AI | `minimax` |
-| Winning lines | `LINES` |
-| UI construction | `TicApp.build_ui` |
-| Entry point | `if __name__ == "__main__"` |
+| Board and moves | `tic_tac_toe.game`, application controller |
+| Reset | application/controller state reset |
+| Mode selection | `tic_tac_toe.app` |
+| Win/draw | `tic_tac_toe.game` |
+| Computer AI | `tic_tac_toe.ai` |
+| Typed state/constants | `tic_tac_toe.models` |
+| UI construction | `tic_tac_toe.app` |
+| Package entry point | `tic_tac_toe.__main__` |
+| Compatibility entry point | root `tictactoe.py` |
 
 ## 23. Implementation Notes
 
-The current source uses mutable board state and a synchronous event flow.
+The implementation shall use a synchronous event flow and mutable board state only within clearly scoped game/AI APIs.
 
-The `winner` function should remain authoritative for game termination unless the architecture is intentionally refactored.
+Game termination shall have one authoritative rules implementation unless the architecture is intentionally refactored and traceability is updated.
 
-The AI should receive and mutate a board temporarily, restore it after each recursive branch, and not modify the UI.
+The AI shall mutate a board temporarily, restore it after every recursive branch, and shall not modify Tkinter UI state.
 
-UI code should call pure or clearly scoped game logic rather than duplicating win/draw rules.
+UI code shall call pure or clearly scoped game logic rather than duplicating win/draw rules.
 
-## 24. Final Position
+State synchronization shall be explicit between board, button, turn, mode, and terminal status state.
 
-This specification describes the current Tic-Tac-Toe application and identifies where the repository documentation and implementation require correction or clarification. Future additions should update this document, tests, and README together so the specification remains an accurate source of truth.
+## 24. Architecture and Readability Standard
+
+The implementation shall favor small, focused functions and modules over monolithic classes/functions.
+
+- No module shall combine UI construction, rules, AI, persistence, and entry-point behavior merely for convenience.
+- Cross-module boundaries shall be explicit and documented with names, types, and concise responsibilities.
+- UI code shall not depend on private details of AI internals.
+- AI code shall not depend on Tkinter.
+- Game rules shall not depend on Tkinter.
+- Tests shall exercise pure game/AI behavior without a display whenever possible.
+- Public APIs shall be understandable without reading unrelated modules.
+- Configuration constants shall have single owners.
+- Duplicate rule or status implementations shall be avoided.
+
+The project shall remain consistent with this specification unless a documented change is approved. Future additions shall update this document, tests, and README together.
+
+## 25. Final Position
+
+This specification is the source of truth for the new modular Tic-Tac-Toe project. It describes no existing implementation; the project, documentation, tests, ignore structure, and entry points shall be created according to it.
