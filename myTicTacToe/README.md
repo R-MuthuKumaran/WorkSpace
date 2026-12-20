@@ -17,13 +17,15 @@ Tkinter is not consistently installable from `requirements.txt`. On Linux, insta
 ## Project layout
 
 ```text
-tic_tac_toe/  Modular application package
-tests/        Automated tests
-tictactoe.py  Thin compatibility launcher
-Spec.md       Product and architecture specification
-pyproject.toml Project metadata and tooling configuration
+tic_tac_toe/    Modular application package
+tests/          Automated tests
+spec/           Product and architecture specification
+tictactoe.py    Thin compatibility launcher
+pyproject.toml  Project metadata and tooling configuration
 requirements.txt Environment/runtime note
 ```
+
+The specification is maintained at [spec/Spec.md](spec/Spec.md).
 
 ## Launch
 
@@ -56,6 +58,7 @@ Importing the package or launchers does not create a Tk window.
 - `tic_tac_toe/app.py` contains the Tkinter interface and game-state controller.
 - `tic_tac_toe/models.py` contains symbols, modes, and shared constants.
 - `tests/` contains automated game, AI, and controller tests.
+- `spec/Spec.md` contains the product, architecture, and acceptance specification.
 
 Tkinter availability and platform setup:
 

@@ -4,7 +4,7 @@
 
 This document specifies the intended behavior, architecture, user experience, data model, algorithms, quality attributes, and acceptance criteria for the new Tic-Tac-Toe desktop application.
 
-At the time this specification is established, the project has no application source or implementation. It is a greenfield specification and is not based on an existing checked-in Tic-Tac-Toe implementation. Any future implementation variance shall be resolved by updating this document or by an explicitly documented, approved change.
+This specification describes the current implemented project as well as its intended behavior and release requirements. Repository/status statements are maintained alongside the code. Any implementation variance shall be resolved by updating this document or by an explicitly documented, approved change.
 
 ## 2. Product Summary
 
@@ -61,13 +61,13 @@ These items may be candidates for future releases but are not requirements of th
 
 ### 4.1 Repository Baseline
 
-At the start of implementation, the repository/project directory contains this specification and no application implementation. Development shall create the project structure, documentation, and tests described in this specification.
+The project is implemented as a modular Python/Tkinter application. The repository/project directory contains this specification, documentation, packaging metadata, source modules, tests, and ignore files. Application behavior is not concentrated in the root launcher.
 
-The project shall use distributed, modular organization rather than concentrating application behavior in one source file. A thin root launcher may exist for convenience, but it shall delegate to the application package.
+The implementation shall retain distributed, modular organization. `tictactoe.py` is a thin compatibility launcher that imports and calls `tic_tac_toe.app.main`.
 
 ### 4.2 Project and Ignore Structure
 
-The Workspace repository currently has no workspace-level `.gitignore`. A workspace-level `.gitignore` shall be created for rules shared across projects (for example OS/editor files). A project-level `.gitignore` shall also be created under `myTicTacToe/` for Python and project-specific generated artifacts. Git parent and nested ignore files shall apply together.
+The Workspace repository has a workspace-level `.gitignore` for shared OS/editor rules, and `myTicTacToe/` has a project-level `.gitignore` for Python and project-specific generated artifacts. Git parent and nested ignore files apply together.
 
 At minimum, `myTicTacToe/.gitignore` shall exclude:
 
@@ -79,9 +79,9 @@ At minimum, `myTicTacToe/.gitignore` shall exclude:
 
 The project shall not ignore source, tests, lockfiles explicitly intended for the project, or IDE configuration unless that configuration is demonstrably machine-specific.
 
-### 4.3 Target Project Structure
+### 4.3 Implemented Project Structure
 
-The project shall use a structure comparable to:
+The project currently uses the following structure (generated and ignored directories may also be present locally):
 
 ```text
 myTicTacToe/
@@ -89,7 +89,6 @@ myTicTacToe/
 ├── README.md
 ├── requirements.txt
 ├── pyproject.toml
-├── Spec.md
 ├── tictactoe.py
 ├── tic_tac_toe/
 │   ├── __init__.py
@@ -98,15 +97,17 @@ myTicTacToe/
 │   ├── ai.py
 │   ├── game.py
 │   └── models.py
+├── spec/
+│   └── Spec.md
 └── tests/
     ├── test_game.py
     ├── test_ai.py
     └── test_app.py
 ```
 
-This is an organizational target, not a prohibition on additional tightly related modules. Application behavior shall not be concentrated in `tictactoe.py`; that file shall be a compatibility/convenience launcher only.
+This is the implemented organizational layout, not merely a target. Application behavior is not concentrated in `tictactoe.py`; that file is a compatibility/convenience launcher only.
 
-Suggested responsibilities:
+Actual module responsibilities:
 
 - `tic_tac_toe/game.py`: rules, win/draw evaluation, board validation, and move application.
 - `tic_tac_toe/models.py`: typed state/data structures and enums/constants.
@@ -114,7 +115,7 @@ Suggested responsibilities:
 - `tic_tac_toe/app.py`: Tkinter construction and application/UI event coordination.
 - `tic_tac_toe/__main__.py`: package entry point.
 - `tictactoe.py`: thin root launcher and, optionally, compatibility entry point.
-- `tests/`: logic and UI/controller tests.
+- `tests/`: game-rule, AI, and controller tests.
 
 ### 4.4 Supported Runtime
 
@@ -748,9 +749,17 @@ Given a completed game,
 
 ## 17. Known Gaps and Defects
 
-This project is new and has no implementation. The previous document's references to a checked-in implementation and known README mismatch are baseline assumptions for a different repository state and shall not be represented as facts about this project.
+The implementation and the specification are now compared against actual source. The following items are known current gaps or deviations, not merely historical or proposed issues:
 
-The initial implementation work shall create rather than repair source and documentation. Known implementation gaps shall be tracked during development against this specification; they shall not be invented before code exists.
+- Board buttons are guarded by `GameController.play`, and terminal buttons are not disabled or visually marked by `TicTacToeApp`.
+- Accessibility names, focus policies, and screen-reader status mechanisms are not implemented.
+- The fixed UI layout is not explicitly responsive to OS font scaling.
+- There are no live Tkinter-widget tests in `tests/test_app.py`; that file tests `GameController`, while no display is required.
+- `TicTacToeApp` imports Tkinter locally in each Tkinter-using method/class initialization, and root/UI types are not fully typed.
+- Interactive desktop visual/acceptance behavior is environment-dependent and has only received smoke launches, not a recorded automated UI test suite.
+- Generated local caches/build metadata may exist during development and are ignored by project rules.
+
+These items shall not be described as already implemented. Other previously existing-version assumptions (for example, a mismatched README or pre-existing monolithic implementation) do not describe this repository and are not retained as current claims.
 
 ## 18. Engineering Requirements and Optional Scope
 
@@ -901,4 +910,37 @@ The project shall remain consistent with this specification unless a documented 
 
 ## 25. Final Position
 
-This specification is the source of truth for the new modular Tic-Tac-Toe project. It describes no existing implementation; the project, documentation, tests, ignore structure, and entry points shall be created according to it.
+This specification is the source of truth for the modular Tic-Tac-Toe project and is intended to describe the repository as implemented. The application source, documentation, tests, ignore structure, packaging metadata, and entry points exist; where this document describes recommendations or future work, it does not imply that the corresponding behavior is already implemented.
+
+## 26. Current Implementation Snapshot
+
+This section records the repository state reflected by the current source and is not a statement of future design:
+
+- Runtime: Python 3.10+ metadata and no declared third-party runtime dependencies.
+- Package: `tic_tac_toe` contains `models.py`, `game.py`, `ai.py`, `app.py`, `__init__.py`, and `__main__.py`.
+- Entry points: `python -m tic_tac_toe`, `python tictactoe.py`, and the `tic-tac-toe` console script declared in `pyproject.toml`.
+- Board representation: a list of nine strings; `""`, `"X"`, and `"O"` are the normal values.
+- Rules: `tic_tac_toe/game.py` provides `empty_board`, `winner`, `apply_move`, and `other_symbol`.
+- AI: `tic_tac_toe/ai.py` implements depth-aware minimax/alpha-beta search and `find_best_move`.
+- Controller: `tic_tac_toe/app.py` provides `GameController`, which owns the active mode, board, turn, terminal state, status, and reset/move coordination.
+- UI: `TicTacToeApp` constructs the Tkinter window, title, mode menu, status label, nine board buttons, and NEW GAME button.
+- Default mode: VS COMPUTER.
+- Computer player: O.
+- Human player in VS COMPUTER: X.
+- Reset: clears the board and restores X/`X goes first` while preserving the controller's selected mode.
+- Mode change: updates mode and invokes reset.
+- Computer move flow: after a human X move, a legal AI move is applied synchronously if the human move is non-terminal.
+- UI synchronization: `GameController` callback updates the status and board button text/foreground.
+- Tests: pure game-rule, AI/reference-search, and controller tests; no live-Tkinter-widget test harness. The current suite contains 50 passing tests.
+- Latest local validation performed for this snapshot: `python -m pytest -q` reports 50 passed; source compilation and Tkinter/import smoke checks have passed in the development environment.
+- Packaging: `pyproject.toml` declares setuptools build metadata, the package, console script, and pytest test extra/configuration.
+- Documentation: `README.md`, `spec/Spec.md`, and `requirements.txt` are present.
+- Ignore files: Workspace-level `.gitignore` and project-level `myTicTacToe/.gitignore` are present.
+
+The following should not be inferred from the snapshot:
+
+- The specification's optional/future recommendations are implemented merely because they are listed.
+- Board buttons are terminally disabled; the current implementation relies on controller guards.
+- Comprehensive accessibility support is implemented.
+- A responsive layout or OS-font-scaling behavior is implemented.
+- Live GUI interaction is covered by the automated test suite.
