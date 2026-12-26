@@ -131,37 +131,51 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const normalizedType = typeof project_type === 'string' ? project_type : 'landing_page';
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`;
+    const models = [
+      'gemini-2.5-flash',
+      'gemini-2.0-flash',
+      'gemini-flash-latest',
+      'gemini-1.5-flash',
+    ];
+    let geminiRes: Response | null = null;
+    let errText = '';
 
-    const geminiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_PROMPT }],
-        },
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              {
-                text: `Project Type: ${normalizedType}\n\nClient Brief:\n${brief_text.trim()}`,
-              },
-            ],
+    for (const model of models) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+        apiKey
+      )}`;
+
+      geminiRes = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: SYSTEM_PROMPT }],
           },
-        ],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: 'application/json',
-          responseSchema: RESPONSE_SCHEMA,
-        },
-      }),
-    });
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                {
+                  text: `Project Type: ${normalizedType}\n\nClient Brief:\n${brief_text.trim()}`,
+                },
+              ],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+            responseSchema: RESPONSE_SCHEMA,
+          },
+        }),
+      });
 
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
+      if (geminiRes.ok) break;
+      errText = await geminiRes.text();
+      if (geminiRes.status !== 404) break;
+    }
+
+    if (!geminiRes || !geminiRes.ok) {
       return res.status(502).json({
         error: 'Gemini API request failed.',
         details: errText.slice(0, 400),

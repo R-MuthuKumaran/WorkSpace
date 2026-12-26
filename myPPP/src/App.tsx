@@ -134,7 +134,8 @@ export default function App() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data?.error || 'Failed to analyze brief.');
+        const detail = data?.details ? ` (${data.details})` : '';
+        throw new Error((data?.error || 'Failed to analyze brief.') + detail);
       }
 
       setState((prev) => hydrateAnalysis(prev, data as AnalysisResponse));
