@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1D252D;
+    color: #FFFFFF;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: #FF4500;
+    box-shadow: 0 0 0 2px rgba(255, 69, 0, 0.18);
+  }
+}
+
+/* Screen 3: Editorial hairline divider between proposal sections */
+.proposal-section + .proposal-section {
+  border-top: 1px solid #E2E8F0;
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.editable-field {
+  border-bottom: 1px dashed transparent;
+  transition: border-color 0.15s ease;
+}
+
+.editable-field:hover,
+.editable-field:focus {
+  outline: none;
+  border-bottom-color: #94A3B8;
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .paper-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .proposal-section {
+    break-inside: avoid;
+  }
+
+  .editable-field {
+    border-bottom-color: transparent !important;
+  }
+}

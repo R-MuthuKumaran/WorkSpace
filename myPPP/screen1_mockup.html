@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>myPPP — Screen 1: Brief In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #1D252D;
+      color: #FFFFFF;
+    }
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: #FF4500;
+      box-shadow: 0 0 0 2px rgba(255, 69, 0, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#1D252D] text-white antialiased">
+
+  <!-- Centered Brand Header -->
+  <header class="w-full border-b border-[#344250] bg-[#1D252D] py-5 px-4">
+    <div class="max-w-2xl mx-auto text-center">
+      <h1 class="flex flex-wrap items-baseline justify-center gap-x-2.5 leading-none">
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FF4500]">
+          <span class="italic">my</span>PPP
+        </span>
+        <span class="text-lg sm:text-xl font-medium tracking-tight text-[#CBD5E1]">
+          Project Pilot Proposer
+        </span>
+      </h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 pb-16">
+    <!-- Supporting Tagline -->
+    <p class="mt-8 mb-6 text-center text-xl sm:text-2xl font-semibold tracking-tight text-white">
+      From Brief to Proposal in just 3 steps
+    </p>
+
+    <!-- Primary Card -->
+    <section class="bg-[#25303B] border border-[#344250] rounded-2xl p-5 sm:p-7 shadow-xl space-y-6">
+
+      <!-- Project Type -->
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-[#9BA8B5] mb-2.5">
+          Project Type
+        </label>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-[#FF4500] text-white shadow-sm">
+            Landing Page
+          </button>
+          <button type="button" disabled class="px-3.5 py-2 rounded-lg text-sm font-medium bg-[#1D252D] border border-[#344250] text-[#64748B] cursor-not-allowed">
+            Web App <span class="text-[11px] opacity-75">· Soon</span>
+          </button>
+          <button type="button" disabled class="px-3.5 py-2 rounded-lg text-sm font-medium bg-[#1D252D] border border-[#344250] text-[#64748B] cursor-not-allowed">
+            E-Commerce <span class="text-[11px] opacity-75">· Soon</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Client Brief -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label for="briefInput" class="text-xs font-semibold uppercase tracking-wider text-[#9BA8B5]">
+            Client Brief
+          </label>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-[#9BA8B5]">Try sample:</span>
+            <button type="button" onclick="loadSample('maison')" class="font-medium text-[#CBD5E1] underline underline-offset-2 hover:text-[#FF4500] transition">
+              Maison Dorée
+            </button>
+            <span class="text-[#344250]">·</span>
+            <button type="button" onclick="loadSample('pulseloop')" class="font-medium text-[#CBD5E1] underline underline-offset-2 hover:text-[#FF4500] transition">
+              PulseLoop
+            </button>
+          </div>
+        </div>
+        <textarea
+          id="briefInput"
+          rows="7"
+          placeholder="Paste the client's email, discovery call notes, or project brief here..."
+          class="w-full rounded-xl bg-[#1D252D] border border-[#344250] p-4 text-sm leading-relaxed text-white placeholder-[#64748B] transition resize-y"
+        ></textarea>
+      </div>
+
+      <!-- Hourly Rate & Currency -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="hourlyRate" class="block text-xs font-semibold uppercase tracking-wider text-[#9BA8B5] mb-2">
+            Your Hourly Rate
+          </label>
+          <input
+            id="hourlyRate"
+            type="number"
+            min="1"
+            value="85"
+            oninput="updateBadge()"
+            class="w-full rounded-xl bg-[#1D252D] border border-[#344250] px-4 py-2.5 text-sm font-semibold text-white transition"
+          />
+        </div>
+        <div>
+          <label for="currencySelect" class="block text-xs font-semibold uppercase tracking-wider text-[#9BA8B5] mb-2">
+            Currency
+          </label>
+          <select
+            id="currencySelect"
+            onchange="updateBadge()"
+            class="w-full rounded-xl bg-[#1D252D] border border-[#344250] px-4 py-2.5 text-sm font-semibold text-white transition"
+          >
+            <option value="USD($)">USD ($)</option>
+            <option value="EUR(€)">EUR (€)</option>
+            <option value="GBP(£)">GBP (£)</option>
+            <option value="INR(₹)">INR (₹)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Live Rate Preview -->
+      <div class="flex items-center justify-between text-xs text-[#9BA8B5] bg-[#1D252D]/60 border border-[#344250] rounded-lg px-3.5 py-2.5">
+        <span>Applied across Screen 2 &amp; Proposal:</span>
+        <span id="ratePreview" class="font-semibold text-white">85 USD($) / hr</span>
+      </div>
+
+      <!-- Submit CTA -->
+      <button
+        id="analyzeBtn"
+        type="button"
+        onclick="handleAnalyze()"
+        class="w-full py-3.5 px-6 rounded-xl bg-[#FF4500] hover:bg-[#e03d00] text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-lg shadow-[#FF4500]/20"
+      >
+        <span>Analyze Brief →</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#25303B] border border-[#34D399]/60 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-2xl opacity-0 pointer-events-none transition duration-300">
+    Brief ready — navigating to Screen 2 (Analysis Review)…
+  </div>
+
+  <script>
+    const samples = {
+      maison: `Hi team, we're launching Maison Dorée, a boutique patisserie in Lyon specializing in seasonal entremets and gift boxes. We need a warm, luxury landing page where visitors can browse our signature cakes, read our story, and pre-order weekend boxes. Not sure yet whether we want Stripe checkout or just a reservation form for pickup. Would love a subtle gallery and an Instagram link.`,
+      pulseloop: `We are building the PulseLoop AI Ring — a lightweight titanium smart ring for sleep and recovery tracking. We need a sharp, futuristic landing page that immediately shows the ring and lets people join the waitlist. It needs to feel minimal and trustworthy. Still deciding between a free email waitlist vs. a $10 refundable deposit, and we need to clarify wellness vs. medical-device disclaimer copy.`
+    };
+
+    function loadSample(key) {
+      document.getElementById('briefInput').value = samples[key];
+      showToast(key === 'maison' ? 'Loaded sample: Maison Dorée' : 'Loaded sample: PulseLoop AI Ring');
+    }
+
+    function updateBadge() {
+      const rate = document.getElementById('hourlyRate').value || '0';
+      const currency = document.getElementById('currencySelect').value;
+      document.getElementById('ratePreview').textContent = `${rate} ${currency} / hr`;
+    }
+
+    function handleAnalyze() {
+      const brief = document.getElementById('briefInput').value.trim();
+      const btn = document.getElementById('analyzeBtn');
+      if (!brief) {
+        showToast('Please paste a brief or pick a sample first.');
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<span>Analyzing brief with AI…</span>';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Analyze Brief →</span>';
+        showToast('Analysis complete — ready for Screen 2 (Analysis Review)!');
+      }, 900);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    }
+  </script>
+</body>
+</html>

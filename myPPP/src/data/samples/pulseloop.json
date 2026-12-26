@@ -1,0 +1,93 @@
+{
+  "id": "pulseloop",
+  "label": "PulseLoop AI Ring",
+  "brief_text": "Call notes — Devon (Founder, PulseLoop AI Ring)\nWe're launching a sleek titanium smart ring that tracks sleep, recovery, and stress using AI insights — shipping our first batch in Q2. Right now we just need a sharp, high-converting waitlist landing page to capture early adopters while we run some social ads.\n\nNeeds a strong hero section, how the ring works, key features (battery life, waterproof, AI daily readiness score), and a clean email signup to join the waitlist. Devon wants it to look futuristic, minimal, and super trustworthy — kind of like a premium consumer tech brand, not a clunky medical site.\n\nHe mentioned \"maybe we take a $10 refundable deposit or just stick to emails for now, not 100% sure.\" Also wants to mention that the ring helps spot fatigue and sleep issues early. He has some early CAD renders of the ring in matte black and brushed gold, no studio lifestyle photos yet. Wants to launch the page in about 2 weeks to line up with a Product Hunt teaser.",
+  "analysis": {
+    "project_title": "PulseLoop AI Ring — Landing Page",
+    "client_name": "PulseLoop Team",
+    "overview_summary": "A conversion-focused landing page designed to showcase the PulseLoop AI Ring, establish hardware trust, and capture early waitlist signups across desktop and mobile devices.",
+    "requirements": [
+      {
+        "id": "pl-req-1",
+        "title": "Hero Section & Waitlist CTA",
+        "description": "High-converting hero showcasing the titanium ring with an instant email waitlist signup.",
+        "explicitness": "direct",
+        "type": "tangible",
+        "source_quote": "Needs a strong hero section... and a clean email signup to join the waitlist.",
+        "estimated_hours": 6
+      },
+      {
+        "id": "pl-req-2",
+        "title": "Trust-First Minimal Hardware Aesthetic",
+        "description": "Futuristic, premium consumer-tech look and feel that avoids a clinical medical vibe.",
+        "explicitness": "indirect",
+        "type": "intangible",
+        "source_quote": "Futuristic, minimal, and super trustworthy — kind of like a premium consumer tech brand.",
+        "estimated_hours": 4
+      },
+      {
+        "id": "pl-req-3",
+        "title": "Interactive Feature Breakdown",
+        "description": "Dedicated sections explaining battery life, waterproofing, and AI daily readiness score.",
+        "explicitness": "direct",
+        "type": "tangible",
+        "source_quote": "How the ring works, key features (battery life, waterproof, AI daily readiness score).",
+        "estimated_hours": 8
+      },
+      {
+        "id": "pl-req-4",
+        "title": "Responsive Mobile Layout & QA",
+        "description": "Optimized mobile experience for paid social ad traffic and cross-browser testing.",
+        "explicitness": "indirect",
+        "type": "tangible",
+        "source_quote": "Capture early adopters while we run some social ads.",
+        "estimated_hours": 8
+      },
+      {
+        "id": "pl-req-5",
+        "title": "Performance & Analytics Setup",
+        "description": "Fast asset loading and waitlist conversion event tracking for launch campaigns.",
+        "explicitness": "indirect",
+        "type": "tangible",
+        "source_quote": "Line up with a Product Hunt teaser.",
+        "estimated_hours": 8
+      }
+    ],
+    "ambiguities": [
+      {
+        "id": "pl-amb-1",
+        "gap_title": "Free Waitlist vs. $10 Refundable Deposit",
+        "risk_note": "Taking deposits adds Stripe checkout, refund logic, and payment legal terms vs. a simple email signup.",
+        "question_to_ask": "Should we launch with a free email waitlist only, or accept a $10 refundable deposit at launch?",
+        "suggested_assumption": "Launch with free email waitlist only; no payment gateway or Stripe checkout.",
+        "source_quote": "Maybe we take a $10 refundable deposit or just stick to emails for now, not 100% sure.",
+        "severity": "high"
+      },
+      {
+        "id": "pl-amb-2",
+        "gap_title": "Wellness vs. Medical-Device Disclaimers",
+        "risk_note": "Claiming the ring spots sleep issues early may trigger healthcare advertising compliance rules.",
+        "question_to_ask": "Confirm wellness vs. medical-device disclaimer copy.",
+        "suggested_assumption": "Position PulseLoop as a general wellness device; client provides approved disclaimer copy.",
+        "source_quote": "Also wants to mention that the ring helps spot fatigue and sleep issues early.",
+        "severity": "high"
+      }
+    ],
+    "recommendations": [
+      {
+        "id": "pl-val-1",
+        "title": "Interactive Finish Switcher (Matte Black vs. Brushed Gold)",
+        "category": "Conversion",
+        "client_value": "Lets visitors preview hardware finishes live, boosting perceived polish and waitlist conversions.",
+        "estimated_hours": 4
+      },
+      {
+        "id": "pl-val-2",
+        "title": "Referral Share Bar Post-Signup",
+        "category": "Retention",
+        "client_value": "Encourages early adopters to share their link after joining, turning paid clicks into organic reach.",
+        "estimated_hours": 4
+      }
+    ]
+  }
+}

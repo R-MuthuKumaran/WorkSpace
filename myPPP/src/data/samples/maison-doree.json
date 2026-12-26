@@ -1,0 +1,84 @@
+{
+  "id": "maison-doree",
+  "label": "Maison Dorée Bakery",
+  "brief_text": "Call notes — Marie (Maison Dorée Bakery)\nHey, so we opened about 3 years ago and people keep asking for a website because right now we only have Instagram and Google Maps. Basically we want a nice, warm landing page that shows our pastries, sourdough breads, and maybe our catering/custom cake services for birthdays and small weddings.\n\nWe want it to feel cozy and authentic, like stepping into the shop — not corporate or cold. People should see our daily menu/list of products in store, our opening hours, and where we're located. Marie mentioned she gets tons of DMs asking \"do you have gluten-free or vegan croissants?\" and \"how do I order a custom cake?\" so maybe a quick form or way for them to reach out.\n\nShe said \"oh and maybe down the road people could order online, or just reserve boxes for pickup — we'll see.\" Also needs to work great on phones because everyone finds us on Instagram. She doesn't really have professional photos yet, just nice phone pics from her Instagram. Budget-wise she just said \"keep it reasonable\" and wants it live before next month's local food market.",
+  "analysis": {
+    "project_title": "Maison Dorée Bakery — Landing Page",
+    "client_name": "Maison Dorée Bakery",
+    "overview_summary": "A warm, luxury landing page for Maison Dorée in Lyon to showcase seasonal entremets and gift boxes, share the brand story, and capture weekend pre-orders.",
+    "requirements": [
+      {
+        "id": "md-req-1",
+        "title": "Warm Brand Hero & Location/Hours Strip",
+        "description": "Welcoming hero featuring signature pastries, opening hours, and Google Maps link.",
+        "explicitness": "direct",
+        "type": "tangible",
+        "source_quote": "People should see our daily menu/list of products in store, our opening hours, and where we're located.",
+        "estimated_hours": 5
+      },
+      {
+        "id": "md-req-2",
+        "title": "Daily Menu & Catering Showcase",
+        "description": "Clean visual sections for pastries, sourdough breads, and custom event cakes.",
+        "explicitness": "direct",
+        "type": "tangible",
+        "source_quote": "Shows our pastries, sourdough breads, and maybe our catering/custom cake services.",
+        "estimated_hours": 6
+      },
+      {
+        "id": "md-req-3",
+        "title": "Cozy, Authentic Bakery Aesthetic",
+        "description": "Warm typography, soft cream/earth tones, and inviting layout matching the physical shop.",
+        "explicitness": "indirect",
+        "type": "intangible",
+        "source_quote": "We want it to feel cozy and authentic, like stepping into the shop — not corporate or cold.",
+        "estimated_hours": 4
+      },
+      {
+        "id": "md-req-4",
+        "title": "Custom Cake Inquiry Form & FAQ",
+        "description": "Quick mobile-friendly contact form plus dietary FAQ (gluten-free/vegan).",
+        "explicitness": "direct",
+        "type": "tangible",
+        "source_quote": "Do you have gluten-free or vegan croissants? and how do I order a custom cake?",
+        "estimated_hours": 5
+      }
+    ],
+    "ambiguities": [
+      {
+        "id": "md-amb-1",
+        "gap_title": "Online Ordering & Pickup Box Reservations",
+        "risk_note": "Adding e-commerce checkout and pickup scheduling significantly expands scope beyond a landing page.",
+        "question_to_ask": "Should online ordering/box reservations wait for Phase 2 so we launch cleanly before next month's food market?",
+        "suggested_assumption": "Phase 1 is a showcase landing page with an inquiry form only; online ordering is out of scope.",
+        "source_quote": "Maybe down the road people could order online, or just reserve boxes for pickup — we'll see.",
+        "severity": "high"
+      },
+      {
+        "id": "md-amb-2",
+        "gap_title": "Professional Food Photography vs. Phone Pics",
+        "risk_note": "Unedited Instagram phone photos may look dark or low-resolution on large desktop screens.",
+        "question_to_ask": "Will you supply high-res originals of your Instagram photos, or should we budget for light retouching/stock?",
+        "suggested_assumption": "Client provides existing high-resolution photos; professional photography is not included.",
+        "source_quote": "She doesn't really have professional photos yet, just nice phone pics from her Instagram.",
+        "severity": "medium"
+      }
+    ],
+    "recommendations": [
+      {
+        "id": "md-val-1",
+        "title": "Dietary Filter Badges (Vegan / Gluten-Free)",
+        "category": "Trust",
+        "client_value": "Answers the #1 Instagram DM question instantly and builds confidence for allergy-conscious customers.",
+        "estimated_hours": 2
+      },
+      {
+        "id": "md-val-2",
+        "title": "Local SEO & Google Business Sync",
+        "category": "SEO",
+        "client_value": "Helps nearby food-market visitors find the bakery first when searching on mobile.",
+        "estimated_hours": 3
+      }
+    ]
+  }
+}

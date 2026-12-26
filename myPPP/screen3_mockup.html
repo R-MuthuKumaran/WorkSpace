@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>myPPP — Screen 3: White-Paper Proposal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #1D252D;
+    }
+    /* Editorial hairline divider between sections */
+    .proposal-section + .proposal-section {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 1.75rem;
+      margin-top: 1.75rem;
+    }
+    .editable-field {
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.15s ease;
+    }
+    .editable-field:hover, .editable-field:focus {
+      outline: none;
+      border-bottom-color: #94A3B8;
+    }
+    @media print {
+      @page { margin: 16mm; }
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+      .paper-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .proposal-section { break-inside: avoid; }
+      .editable-field { border-bottom-color: transparent !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#1D252D] text-slate-900 antialiased pb-28">
+
+  <!-- Dark Slate Top Bar -->
+  <header class="no-print w-full border-b border-[#344250] bg-[#1D252D] sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-4 grid grid-cols-3 items-center">
+      <div class="text-left">
+        <button type="button" onclick="showToast('Returning to Screen 2 (Edit Analysis Review)…')" class="text-xs sm:text-sm font-medium text-[#9BA8B5] hover:text-white transition">
+          ← Edit Analysis Review
+        </button>
+      </div>
+      <div class="text-center">
+        <div class="inline-flex items-baseline gap-1.5 leading-none">
+          <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#FF4500]">
+            <span class="italic">my</span>PPP
+          </span>
+          <span class="hidden sm:inline text-sm font-medium text-[#CBD5E1]">
+            Project Pilot Proposer
+          </span>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </header>
+
+  <!-- Floating White-Paper Sheet -->
+  <main class="px-4 sm:px-6 pt-8 pb-6">
+    <article id="proposalSheet" class="paper-sheet max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Top #FF4500 Accent Bar -->
+      <div class="h-1.5 w-full bg-[#FF4500]"></div>
+
+      <div class="p-7 sm:p-11">
+        <!-- Header Metadata -->
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#FF4500]">Project Proposal</span>
+          <span class="text-xs font-medium text-slate-500">26 Dec 2026</span>
+        </div>
+        <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          PulseLoop AI Ring — Landing Page
+        </h1>
+
+        <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Prepared By</div>
+            <div id="preparedBy" contenteditable="true" class="editable-field mt-1 font-semibold text-slate-800 inline-block min-w-[160px]">
+              Your Studio Name
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Prepared For</div>
+            <div id="preparedFor" contenteditable="true" class="editable-field mt-1 font-semibold text-slate-800 inline-block min-w-[160px]">
+              PulseLoop Team
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Card Summary Strip -->
+        <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Core Investment</div>
+            <div class="mt-1 text-xl font-extrabold text-slate-900">2,890 USD($)</div>
+          </div>
+          <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Hours</div>
+            <div class="mt-1 text-xl font-extrabold text-slate-900">34 hr</div>
+          </div>
+          <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Optional Add-Ons</div>
+            <div class="mt-1 text-xl font-extrabold text-emerald-700">+680 USD($)</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Editorial Sections -->
+        <div class="mt-9">
+          <section class="proposal-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+              <span class="text-[#FF4500] mr-2">01</span>Project Overview
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              A conversion-focused landing page designed to showcase the PulseLoop AI Ring, establish hardware trust, and capture early waitlist signups across desktop and mobile devices.
+            </p>
+          </section>
+
+          <section class="proposal-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+              <span class="text-[#FF4500] mr-2">02</span>Core Deliverables &amp; Estimate
+            </h2>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-2 pr-4">Deliverable</th>
+                    <th class="py-2 px-3 text-right">Hrs</th>
+                    <th class="py-2 pl-3 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="py-2.5 pr-4">Hero Section with Product Visual &amp; Waitlist CTA</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">6h</td>
+                    <td class="py-2.5 pl-3 text-right whitespace-nowrap">$510</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4">Trust-First Minimal Hardware Aesthetic &amp; Sections</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">12h</td>
+                    <td class="py-2.5 pl-3 text-right whitespace-nowrap">$1,020</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4">Waitlist Integration &amp; Validation States</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">8h</td>
+                    <td class="py-2.5 pl-3 text-right whitespace-nowrap">$680</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4">Mobile-Responsive Layout &amp; Cross-Browser QA</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">8h</td>
+                    <td class="py-2.5 pl-3 text-right whitespace-nowrap">$680</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="bg-[#F8FAFC] border-t border-slate-200 font-bold text-slate-900">
+                    <td class="py-3 pl-3 pr-4">Core Subtotal (85 USD($) / hr)</td>
+                    <td class="py-3 px-3 text-right">34h</td>
+                    <td class="py-3 pr-3 pl-3 text-right">$2,890</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+
+          <section class="proposal-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+              <span class="text-[#FF4500] mr-2">03</span>Optional Value-Add Upgrades
+            </h2>
+            <ul class="mt-3 space-y-3 text-sm text-slate-700">
+              <li class="flex justify-between gap-4">
+                <div>
+                  <div class="font-semibold text-slate-900">Interactive Finish Switcher (Matte Black vs. Brushed Gold)</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Lets visitors preview hardware finishes to boost waitlist conversion.</div>
+                </div>
+                <span class="whitespace-nowrap font-semibold text-emerald-700">4h · +$340</span>
+              </li>
+              <li class="flex justify-between gap-4">
+                <div>
+                  <div class="font-semibold text-slate-900">Referral Share Bar Post-Signup</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Encourages early subscribers to share and climb the waitlist.</div>
+                </div>
+                <span class="whitespace-nowrap font-semibold text-emerald-700">4h · +$340</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="proposal-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+              <span class="text-[#FF4500] mr-2">04</span>Agreed Assumptions
+            </h2>
+            <ul class="mt-2.5 list-disc list-inside space-y-1.5 text-sm text-slate-600">
+              <li>Launch with a free email waitlist only; no payment gateway or deposit handling.</li>
+            </ul>
+          </section>
+
+          <section class="proposal-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+              <span class="text-[#FF4500] mr-2">05</span>Out of Scope (Not Included)
+            </h2>
+            <ul class="mt-2.5 list-disc list-inside space-y-1.5 text-sm text-slate-600">
+              <li>Stripe checkout &amp; $10 refundable deposit flow.</li>
+            </ul>
+          </section>
+
+          <section class="proposal-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+              <span class="text-[#FF4500] mr-2">06</span>Open Questions for Clarification
+            </h2>
+            <ul class="mt-2.5 list-disc list-inside space-y-1.5 text-sm text-slate-600">
+              <li>Please confirm approved wellness vs. medical-device disclaimer copy for the footer.</li>
+            </ul>
+          </section>
+
+          <section class="proposal-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
+              <span class="text-[#FF4500] mr-2">07</span>Estimated Timeline &amp; Next Steps
+            </h2>
+            <p class="mt-2.5 text-sm text-slate-600">
+              <span class="font-semibold text-slate-900">Estimated Duration:</span> ~2 weeks (34 hrs @ ~17–20 hrs/week)
+            </p>
+            <ol class="mt-2 list-decimal list-inside space-y-1 text-sm text-slate-600">
+              <li>Kickoff &amp; confirm open questions</li>
+              <li>Design &amp; copy approval</li>
+              <li>Build &amp; QA</li>
+              <li>Launch</li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- Subtle Document Footer -->
+        <div class="mt-10 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Valid for 30 days</span>
+          <span>Generated with <strong class="text-slate-600">myPPP</strong></span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Sticky Dark Footer Actions -->
+  <footer class="no-print fixed bottom-0 inset-x-0 bg-[#25303B]/95 backdrop-blur border-t border-[#344250] z-30">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-end gap-3">
+      <button type="button" onclick="copySummary()" class="px-5 py-2.5 rounded-xl bg-[#1D252D] border border-[#344250] hover:border-white text-white text-sm font-semibold transition">
+        Copy Summary
+      </button>
+      <button type="button" onclick="saveAsPdf()" class="px-5 py-2.5 rounded-xl bg-[#FF4500] hover:bg-[#e03d00] text-white text-sm font-semibold transition shadow-lg shadow-[#FF4500]/20">
+        Save as PDF
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed top-20 left-1/2 -translate-x-1/2 bg-[#25303B] border border-[#34D399]/60 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-2xl opacity-0 pointer-events-none transition duration-300 z-40"></div>
+
+  <script>
+    function copySummary() {
+      const by = document.getElementById('preparedBy').innerText.trim();
+      const client = document.getElementById('preparedFor').innerText.trim();
+      const text = [
+        'PulseLoop AI Ring — Landing Page Proposal',
+        `Prepared by: ${by} | For: ${client}`,
+        'Core Investment: 2,890 USD($) (34 hr @ 85 USD($) / hr)',
+        'Optional Add-Ons: +680 USD($) (8 hr)',
+        '',
+        'Deliverables:',
+        '- Hero Section & Waitlist CTA (6h, $510)',
+        '- Trust-First Minimal Aesthetic & Sections (12h, $1,020)',
+        '- Waitlist Integration & Validation States (8h, $680)',
+        '- Mobile-Responsive Layout & QA (8h, $680)',
+        '',
+        'Assumptions: Free email waitlist only; no payment gateway.',
+        'Out of Scope: Stripe checkout & $10 refundable deposit flow.',
+        'Open Questions: Confirm wellness vs. medical-device disclaimer copy.'
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Proposal summary copied to clipboard!');
+      }).catch(() => {
+        showToast('Could not access clipboard in this browser.');
+      });
+    }
+
+    function saveAsPdf() {
+      const prevTitle = document.title;
+      document.title = 'myPPP-PulseLoop-Proposal';
+      try {
+        window.print();
+        showToast('Print dialog opened (suggested file: myPPP-PulseLoop-Proposal.pdf).');
+      } catch (e) {
+        showToast('Preview sandbox blocked window.print() — open locally to save PDF.');
+      } finally {
+        setTimeout(() => { document.title = prevTitle; }, 1000);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2800);
+    }
+  </script>
+</body>
+</html>

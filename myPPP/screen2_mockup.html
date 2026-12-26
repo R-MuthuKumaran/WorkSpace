@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>myPPP — Screen 2: Analysis Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #1D252D;
+      color: #FFFFFF;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #FF4500;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#1D252D] text-white antialiased pb-28">
+
+  <!-- Slim Top Bar (Left Back Link + Centered Wordmark + Empty Right for Balance) -->
+  <header class="w-full border-b border-[#344250] bg-[#1D252D] sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-4 grid grid-cols-3 items-center">
+      <div class="text-left">
+        <button type="button" onclick="showToast('Returning to Screen 1 (Brief Input)…')" class="text-xs sm:text-sm font-medium text-[#9BA8B5] hover:text-white transition">
+          ← Back to the Brief
+        </button>
+      </div>
+      <div class="text-center">
+        <div class="inline-flex items-baseline gap-1.5 leading-none">
+          <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#FF4500]">
+            <span class="italic">my</span>PPP
+          </span>
+          <span class="hidden sm:inline text-sm font-medium text-[#CBD5E1]">
+            Project Pilot Proposer
+          </span>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </header>
+
+  <!-- Main Unified Accordion Container -->
+  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-4">
+
+    <!-- Context Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+      <div>
+        <h2 class="text-lg sm:text-xl font-semibold text-white">Analysis Review · PulseLoop AI Ring</h2>
+        <p class="text-xs text-[#9BA8B5]">Click any section header to expand or collapse. Changes update totals live.</p>
+      </div>
+      <span class="inline-flex items-center rounded-lg bg-[#25303B] border border-[#344250] px-3 py-1.5 text-xs sm:text-sm font-semibold text-white">
+        85 USD($) / hr
+      </span>
+    </div>
+
+    <!-- Accordion 1: Requirements -->
+    <section class="rounded-2xl border border-[#344250] bg-[#25303B]/60 overflow-hidden">
+      <button type="button" onclick="toggleSection('requirements')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#25303B] transition">
+        <div class="flex items-center gap-3">
+          <span id="chev-requirements" class="text-[#FF4500] text-sm">▾</span>
+          <span class="text-sm sm:text-base font-semibold text-white">Requirements</span>
+          <span id="count-requirements" class="text-xs text-[#9BA8B5]">(3)</span>
+        </div>
+        <span id="header-core-total" class="text-xs sm:text-sm font-semibold text-white">Core: 1,530 USD($)</span>
+      </button>
+      <div id="panel-requirements" class="px-4 sm:px-5 pb-5 space-y-3 border-t border-[#344250] pt-4"></div>
+    </section>
+
+    <!-- Accordion 2: Ambiguities -->
+    <section class="rounded-2xl border border-[#344250] bg-[#25303B]/60 overflow-hidden">
+      <button type="button" onclick="toggleSection('ambiguities')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#25303B] transition">
+        <div class="flex items-center gap-3">
+          <span id="chev-ambiguities" class="text-[#FBBF24] text-sm">▸</span>
+          <span class="text-sm sm:text-base font-semibold text-white">Ambiguities</span>
+          <span id="count-ambiguities" class="text-xs text-[#9BA8B5]">(2)</span>
+        </div>
+        <span id="header-pending-badge" class="rounded-full bg-[#FBBF24]/15 text-[#FBBF24] px-2.5 py-1 text-xs font-semibold">2 pending</span>
+      </button>
+      <div id="panel-ambiguities" class="hidden px-4 sm:px-5 pb-5 space-y-3 border-t border-[#344250] pt-4"></div>
+    </section>
+
+    <!-- Accordion 3: Value-Adds -->
+    <section class="rounded-2xl border border-[#344250] bg-[#25303B]/60 overflow-hidden">
+      <button type="button" onclick="toggleSection('valueadds')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#25303B] transition">
+        <div class="flex items-center gap-3">
+          <span id="chev-valueadds" class="text-[#34D399] text-sm">▸</span>
+          <span class="text-sm sm:text-base font-semibold text-white">Value-Adds</span>
+          <span id="count-valueadds" class="text-xs text-[#9BA8B5]">(2)</span>
+        </div>
+        <span id="header-addons-total" class="text-xs sm:text-sm font-semibold text-[#34D399]">Add-ons: +0 USD($)</span>
+      </button>
+      <div id="panel-valueadds" class="hidden px-4 sm:px-5 pb-5 space-y-3 border-t border-[#344250] pt-4"></div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Summary Bar -->
+  <footer class="fixed bottom-0 inset-x-0 bg-[#25303B]/95 backdrop-blur border-t border-[#344250] z-30">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+        <span id="footer-core" class="font-semibold text-white">Core: 1,530 USD($) (18h)</span>
+        <span id="footer-addons" class="font-semibold text-[#34D399]">Add-ons: +0 USD($) (0h)</span>
+        <span id="footer-pending" class="text-[#FBBF24] font-medium">2 open</span>
+      </div>
+      <button type="button" onclick="showToast('Building Proposal — opening Screen 3…')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF4500] hover:bg-[#e03d00] text-white font-semibold text-sm transition shadow-lg shadow-[#FF4500]/20">
+        Build Proposal →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-[#25303B] border border-[#344250] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-2xl opacity-0 pointer-events-none transition duration-300 z-40"></div>
+
+  <script>
+    const RATE = 85;
+    let activeSection = 'requirements'; // click open header to collapse all
+
+    const state = {
+      requirements: [
+        { id: 'r1', title: 'Hero Section with Product Visual & Waitlist CTA', quote: '"Immediately shows the ring and lets people join the waitlist."', explicitness: 'direct', type: 'tangible', hours: 6, included: true },
+        { id: 'r2', title: 'Trust-First, Minimal Hardware Aesthetic', quote: '"Needs to feel futuristic, minimal, and trustworthy."', explicitness: 'indirect', type: 'intangible', hours: 4, included: true },
+        { id: 'r3', title: 'Mobile-Responsive Layout & Cross-Browser QA', quote: '"Clean experience across mobile and desktop."', explicitness: 'indirect', type: 'tangible', hours: 8, included: true }
+      ],
+      ambiguities: [
+        { id: 'a1', title: 'Free Waitlist vs. $10 Refundable Deposit', risk: 'Taking deposits adds Stripe checkout, refund logic, and legal terms.', question: 'Do you want a free email waitlist only, or paid deposits?', assumption: 'Launch with a free email waitlist only; no payment gateway.', resolution: 'pending' },
+        { id: 'a2', title: 'Wellness vs. Medical-Device Disclaimer Copy', risk: 'Health-tracking claims may require specific legal phrasing.', question: 'Please confirm approved disclaimer wording for the footer.', assumption: 'Include standard non-medical wellness disclaimer copy.', resolution: 'pending' }
+      ],
+      valueadds: [
+        { id: 'v1', title: 'Interactive Finish Switcher (Matte Black vs. Gold)', category: 'Conversion', roi: 'Lets visitors preview hardware finishes and boosts waitlist signups.', hours: 4, included: false },
+        { id: 'v2', title: 'Referral Share Bar Post-Signup', category: 'Retention', roi: 'Encourages early subscribers to invite friends for launch priority.', hours: 4, included: false }
+      ]
+    };
+
+    function fmt(n) { return n.toLocaleString('en-US'); }
+
+    function toggleSection(name) {
+      activeSection = (activeSection === name) ? null : name;
+      ['requirements', 'ambiguities', 'valueadds'].forEach(sec => {
+        const isOpen = activeSection === sec;
+        document.getElementById(`panel-${sec}`).classList.toggle('hidden', !isOpen);
+        document.getElementById(`chev-${sec}`).textContent = isOpen ? '▾' : '▸';
+      });
+    }
+
+    function renderAll() {
+      renderRequirements();
+      renderAmbiguities();
+      renderValueAdds();
+      updateTotals();
+    }
+
+    function renderRequirements() {
+      const container = document.getElementById('panel-requirements');
+      document.getElementById('count-requirements').textContent = `(${state.requirements.length})`;
+      container.innerHTML = state.requirements.map(item => {
+        const isIndExp = item.explicitness === 'indirect';
+        const isIntang = item.type === 'intangible';
+        return `
+          <div class="rounded-xl border border-[#344250] bg-[#1D252D] p-4 transition ${item.included ? '' : 'opacity-50'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="flipReqTag('${item.id}', 'explicitness')" class="px-2.5 py-0.5 rounded-full text-xs font-medium border transition ${isIndExp ? 'bg-[#818CF8]/15 border-[#818CF8]/50 text-[#818CF8]' : 'bg-[#25303B] border-[#344250] text-[#CBD5E1]'}">
+                  ${isIndExp ? 'Indirect' : 'Direct'}
+                </button>
+                <button type="button" onclick="flipReqTag('${item.id}', 'type')" class="px-2.5 py-0.5 rounded-full text-xs font-medium border transition ${isIntang ? 'bg-[#818CF8]/15 border-[#818CF8]/50 text-[#818CF8]' : 'bg-[#25303B] border-[#344250] text-[#CBD5E1]'}">
+                  ${isIntang ? 'Intangible' : 'Tangible'}
+                </button>
+              </div>
+              <button type="button" onclick="toggleReq('${item.id}')" class="px-3 py-1 rounded-full text-xs font-semibold border transition ${item.included ? 'bg-[#34D399]/15 border-[#34D399]/50 text-[#34D399]' : 'bg-[#25303B] border-[#344250] text-[#9BA8B5]'}">
+                ${item.included ? '● Included' : 'Excluded'}
+              </button>
+            </div>
+            <input type="text" value="${item.title}" onchange="editReq('${item.id}', 'title', this.value)" class="w-full bg-transparent text-sm font-semibold text-white border-b border-transparent focus:border-[#FF4500] pb-0.5" />
+            <p class="text-xs italic text-[#9BA8B5] mt-1">${item.quote}</p>
+            <div class="mt-3 flex items-center gap-2 text-xs text-[#9BA8B5]">
+              <span>Est. hours:</span>
+              <input type="number" min="0" value="${item.hours}" oninput="editReq('${item.id}', 'hours', Number(this.value))" class="w-16 rounded-lg bg-[#25303B] border border-[#344250] px-2 py-1 text-white font-semibold text-center" />
+              <span>hr →</span>
+              <span class="font-semibold text-white">${fmt(item.hours * RATE)} USD($)</span>
+            </div>
+          </div>
+        `;
+      }).join('') + `
+        <button type="button" onclick="addRequirement()" class="w-full py-2.5 rounded-xl border border-dashed border-[#344250] text-xs font-semibold text-[#9BA8B5] hover:text-white hover:border-[#FF4500] transition">
+          + Add Requirement
+        </button>
+      `;
+    }
+
+    function renderAmbiguities() {
+      const container = document.getElementById('panel-ambiguities');
+      document.getElementById('count-ambiguities').textContent = `(${state.ambiguities.length})`;
+      container.innerHTML = state.ambiguities.map(item => {
+        const isResolved = item.resolution !== 'pending';
+        const btnClass = (key, idle, active) => item.resolution === key ? active : idle;
+        return `
+          <div class="rounded-xl border border-[#344250] bg-[#1D252D] p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FBBF24]/15 px-2.5 py-1 text-xs font-medium text-[#FBBF24]">
+                ● Speak Up · Risk
+              </span>
+              <div class="flex items-center gap-2">
+                ${isResolved ? `<button type="button" onclick="setResolution('${item.id}', 'pending')" class="text-xs font-medium text-[#9BA8B5] underline underline-offset-2 hover:text-white">Reset</button>` : ''}
+                <span class="rounded-full px-2.5 py-1 text-xs font-semibold ${isResolved ? 'bg-[#34D399]/15 text-[#34D399]' : 'bg-[#FBBF24]/15 text-[#FBBF24]'}">
+                  ${isResolved ? 'Resolved' : 'Pending'}
+                </span>
+              </div>
+            </div>
+            <input type="text" value="${item.title}" onchange="editAmb('${item.id}', 'title', this.value)" class="w-full bg-transparent text-sm font-semibold text-white border-b border-transparent focus:border-[#FF4500] pb-0.5" />
+            <p class="text-xs text-[#9BA8B5] mt-1">${item.risk}</p>
+            <p class="text-xs text-[#CBD5E1] mt-2"><span class="text-[#9BA8B5]">Question:</span> "${item.question}"</p>
+            <label class="block text-[11px] uppercase tracking-wider text-[#9BA8B5] mt-3 mb-1">Safe default assumption (editable)</label>
+            <textarea rows="2" onchange="editAmb('${item.id}', 'assumption', this.value)" class="w-full rounded-lg bg-[#25303B] border border-[#344250] p-2 text-xs text-white">${item.assumption}</textarea>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" onclick="toggleResolution('${item.id}', 'ask_client')" class="rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${btnClass('ask_client', 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#FBBF24] hover:bg-[#FBBF24]/20', 'border-[#FBBF24] bg-[#FBBF24] text-[#1D252D]')}">Ask Client</button>
+              <button type="button" onclick="toggleResolution('${item.id}', 'add_assumption')" class="rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${btnClass('add_assumption', 'border-[#34D399]/50 bg-[#34D399]/10 text-[#34D399] hover:bg-[#34D399]/20', 'border-[#34D399] bg-[#34D399] text-[#1D252D]')}">Add Assumption</button>
+              <button type="button" onclick="toggleResolution('${item.id}', 'out_of_scope')" class="rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition ${btnClass('out_of_scope', 'border-slate-300/45 bg-white/5 text-slate-200 hover:bg-white/15', 'border-white bg-white text-[#1D252D]')}">Out of Scope</button>
+            </div>
+          </div>
+        `;
+      }).join('') + `
+        <button type="button" onclick="addAmbiguity()" class="w-full py-2.5 rounded-xl border border-dashed border-[#344250] text-xs font-semibold text-[#9BA8B5] hover:text-white hover:border-[#FBBF24] transition">
+          + Add Ambiguity
+        </button>
+      `;
+    }
+
+    function renderValueAdds() {
+      const container = document.getElementById('panel-valueadds');
+      document.getElementById('count-valueadds').textContent = `(${state.valueadds.length})`;
+      container.innerHTML = state.valueadds.map(item => `
+        <div class="rounded-xl border border-[#344250] bg-[#1D252D] p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#25303B] border border-[#344250] text-[#CBD5E1]">${item.category}</span>
+            <button type="button" onclick="toggleValueAdd('${item.id}')" class="px-3 py-1 rounded-full text-xs font-semibold border transition ${item.included ? 'bg-[#34D399]/15 border-[#34D399]/60 text-[#34D399]' : 'bg-[#25303B] border-[#344250] text-[#9BA8B5]'}">
+              ${item.included ? '● Included Add-on' : 'Include as Add-on'}
+            </button>
+          </div>
+          <input type="text" value="${item.title}" onchange="editVA('${item.id}', 'title', this.value)" class="w-full bg-transparent text-sm font-semibold text-white border-b border-transparent focus:border-[#FF4500] pb-0.5" />
+          <p class="text-xs text-[#9BA8B5] mt-1">${item.roi}</p>
+          <div class="mt-3 flex items-center gap-2 text-xs text-[#9BA8B5]">
+            <span>Est. hours:</span>
+            <input type="number" min="0" value="${item.hours}" oninput="editVA('${item.id}', 'hours', Number(this.value))" class="w-16 rounded-lg bg-[#25303B] border border-[#344250] px-2 py-1 text-white font-semibold text-center" />
+            <span>hr →</span>
+            <span class="font-semibold text-[#34D399]">+${fmt(item.hours * RATE)} USD($) (optional)</span>
+          </div>
+        </div>
+      `).join('') + `
+        <button type="button" onclick="addValueAdd()" class="w-full py-2.5 rounded-xl border border-dashed border-[#344250] text-xs font-semibold text-[#9BA8B5] hover:text-white hover:border-[#34D399] transition">
+          + Add Value-Add
+        </button>
+      `;
+    }
+
+    function updateTotals() {
+      const coreHrs = state.requirements.filter(r => r.included).reduce((s, r) => s + r.hours, 0);
+      const addonHrs = state.valueadds.filter(v => v.included).reduce((s, v) => s + v.hours, 0);
+      const pending = state.ambiguities.filter(a => a.resolution === 'pending').length;
+
+      document.getElementById('header-core-total').textContent = `Core: ${fmt(coreHrs * RATE)} USD($)`;
+      document.getElementById('header-addons-total').textContent = `Add-ons: +${fmt(addonHrs * RATE)} USD($)`;
+      const badge = document.getElementById('header-pending-badge');
+      badge.textContent = pending ? `${pending} pending` : 'All resolved';
+      badge.className = pending
+        ? 'rounded-full bg-[#FBBF24]/15 text-[#FBBF24] px-2.5 py-1 text-xs font-semibold'
+        : 'rounded-full bg-[#34D399]/15 text-[#34D399] px-2.5 py-1 text-xs font-semibold';
+
+      document.getElementById('footer-core').textContent = `Core: ${fmt(coreHrs * RATE)} USD($) (${coreHrs}h)`;
+      document.getElementById('footer-addons').textContent = `Add-ons: +${fmt(addonHrs * RATE)} USD($) (${addonHrs}h)`;
+      document.getElementById('footer-pending').textContent = `${pending} open`;
+    }
+
+    function flipReqTag(id, field) {
+      const item = state.requirements.find(r => r.id === id);
+      if (field === 'explicitness') item.explicitness = item.explicitness === 'direct' ? 'indirect' : 'direct';
+      if (field === 'type') item.type = item.type === 'tangible' ? 'intangible' : 'tangible';
+      renderAll();
+    }
+    function toggleReq(id) {
+      const item = state.requirements.find(r => r.id === id);
+      item.included = !item.included;
+      renderAll();
+    }
+    function editReq(id, field, val) {
+      const item = state.requirements.find(r => r.id === id);
+      item[field] = val;
+      updateTotals();
+      if (field === 'hours') renderRequirements();
+    }
+    function addRequirement() {
+      state.requirements.push({ id: 'r' + Date.now(), title: 'New Custom Requirement', quote: 'Added manually during scope review.', explicitness: 'direct', type: 'tangible', hours: 2, included: true });
+      renderAll();
+    }
+
+    function toggleResolution(id, res) {
+      const item = state.ambiguities.find(a => a.id === id);
+      item.resolution = item.resolution === res ? 'pending' : res;
+      renderAll();
+    }
+    function setResolution(id, res) {
+      state.ambiguities.find(a => a.id === id).resolution = res;
+      renderAll();
+    }
+    function editAmb(id, field, val) {
+      state.ambiguities.find(a => a.id === id)[field] = val;
+    }
+    function addAmbiguity() {
+      state.ambiguities.push({ id: 'a' + Date.now(), title: 'New Ambiguity / Risk', risk: 'Clarify scope expectation before kickoff.', question: 'Please confirm how you would like to handle this.', assumption: 'Proceed with the simplest MVP option.', resolution: 'pending' });
+      renderAll();
+    }
+
+    function toggleValueAdd(id) {
+      const item = state.valueadds.find(v => v.id === id);
+      item.included = !item.included;
+      renderAll();
+    }
+    function editVA(id, field, val) {
+      const item = state.valueadds.find(v => v.id === id);
+      item[field] = val;
+      updateTotals();
+      if (field === 'hours') renderValueAdds();
+    }
+    function addValueAdd() {
+      state.valueadds.push({ id: 'v' + Date.now(), title: 'New Optional Upgrade', category: 'UX', roi: 'Enhances overall polish and user conversion.', hours: 3, included: true });
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2400);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
